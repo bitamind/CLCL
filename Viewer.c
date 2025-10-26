@@ -2853,7 +2853,7 @@ static LRESULT CALLBACK viewer_proc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
 				if (buf != NULL) {
 					GetFileVersionInfo(path, 0, size, buf);
 					VerQueryValue(buf, TEXT("\\"), &FileInfo, &len);
-					wsprintf(var_msg + lstrlen(var_msg), TEXT(" Ver %d.%d.%d"),
+					wsprintf(var_msg + lstrlen(var_msg), TEXT(" Ver %d.%d.%d mod"),
 						HIWORD(FileInfo->dwFileVersionMS),
 						LOWORD(FileInfo->dwFileVersionMS),
 						HIWORD(FileInfo->dwFileVersionLS));

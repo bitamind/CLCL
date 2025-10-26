@@ -20,6 +20,7 @@
 #include <tchar.h>
 #include <shlobj.h>
 #include <shlwapi.h>
+#include <processenv.h>
 
 #pragma comment(lib, "shlwapi.lib")
 
@@ -544,6 +545,7 @@ static BOOL show_popup_menu(const HWND hWnd, const ACTION_INFO *ai, const BOOL c
 	FOCUS_INFO fi;
 	int ret;
 	BOOL caret_flag = caret;
+	TCHAR buf_fn[MAX_PATH+1];
 
 	if (popup_menu != NULL) {
 		// ポップアップメニュー表示中
@@ -638,8 +640,9 @@ static BOOL show_popup_menu(const HWND hWnd, const ACTION_INFO *ai, const BOOL c
 		}
 
 	} else if (mii->mi != NULL) {
+		ExpandEnvironmentStrings(mii->mi->path, buf_fn, MAX_PATH);
 		// アプリケーションの起動
-		shell_open(mii->mi->path, mii->mi->cmd);
+		shell_open(buf_fn, mii->mi->cmd);
 
 	} else {
 		// コマンド
